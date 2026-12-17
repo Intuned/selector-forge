@@ -1,3 +1,4 @@
+import { clearHasuraTokenCache, exchangeForHasuraToken } from "../hasuraToken";
 import { decodeJwt, isJwtExpired } from "../jwt";
 import { clearToken, getToken } from "../storage";
 import {
@@ -53,7 +54,13 @@ export class TokenAuthProvider implements AuthProvider {
     return { Authorization: `Bearer ${credentials.accessToken}` };
   }
 
+  /** Trade the raw JWT for a Hasura token, as the CLI does (web accepts it as a Bearer). */
+  async getHasuraToken(): Promise<string> {
+    return exchangeForHasuraToken(await this.getApiHeaders());
+  }
+
   async clearCredentials(): Promise<void> {
+    clearHasuraTokenCache();
     await clearToken();
   }
 }

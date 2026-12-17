@@ -103,6 +103,12 @@ export interface AuthProvider {
   refreshCredentials?(): Promise<AuthCredentials>;
 
   /**
+   * A token Hasura accepts, for GraphQL. Optional: the session method's bearer
+   * already is one, so callers fall back to {@link getCredentials}.
+   */
+  getHasuraToken?(): Promise<string>;
+
+  /**
    * Auth headers for REST (api-key: `x-api-key`; token: Bearer). Session omits this:
    * REST then relies on the browser-injected cookie (`credentials: "include"`).
    */
