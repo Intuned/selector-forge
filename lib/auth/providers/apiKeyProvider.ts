@@ -1,4 +1,5 @@
 import { getApiBase } from "@/lib/config";
+import { clearHasuraTokenCache, exchangeForHasuraToken } from "../hasuraToken";
 import { decodeJwt, isJwtExpired } from "../jwt";
 import {
   clearApiKey,
@@ -151,7 +152,13 @@ export class ApiKeyAuthProvider implements AuthProvider {
     return { "x-api-key": apiKey };
   }
 
+  /** The exchange token above is a backend token Hasura is dropping: trade the key for a Hasura one. */
+  async getHasuraToken(): Promise<string> {
+    return exchangeForHasuraToken(await this.getApiHeaders());
+  }
+
   async clearCredentials(): Promise<void> {
+    clearHasuraTokenCache();
     await clearApiKey();
   }
 }

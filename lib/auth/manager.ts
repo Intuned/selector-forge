@@ -63,14 +63,17 @@ async function clearAllCredentials(): Promise<void> {
  */
 async function withWorkspaceName(
   identity: AuthIdentity | null,
-  accessToken: string
+  provider: AuthProvider
 ): Promise<AuthIdentity | null> {
   if (!identity?.workspaceId || identity.workspaceName) return identity;
   // Cached name short-circuits the GraphQL round-trip on every bootstrap.
   const cached = await getCachedWorkspaceName(identity.workspaceId);
   if (cached) return { ...identity, workspaceName: cached };
   try {
-    const name = await fetchWorkspaceName(accessToken, identity.workspaceId);
+    const name = await fetchWorkspaceName(
+      await hasuraTokenFrom(provider),
+      identity.workspaceId
+    );
     if (!name) return identity;
     await setCachedWorkspaceName(identity.workspaceId, name);
     return { ...identity, workspaceName: name };
@@ -101,10 +104,7 @@ export async function initAuth(): Promise<AuthState> {
     return {
       authenticated: true,
       method: provider.type,
-      identity: await withWorkspaceName(
-        resolution.identity,
-        resolution.credentials.accessToken
-      ),
+      identity: await withWorkspaceName(resolution.identity, provider),
       hasToken: !!resolution.credentials.accessToken,
     };
   } catch (error) {
@@ -120,6 +120,17 @@ export async function initAuth(): Promise<AuthState> {
     }
     throw error; // network/unknown
   }
+}
+
+/** A token Hasura accepts from `provider`: its own exchange, or its bearer (session). */
+async function hasuraTokenFrom(provider: AuthProvider): Promise<string> {
+  if (provider.getHasuraToken) return provider.getHasuraToken();
+  return (await provider.getCredentials()).accessToken;
+}
+
+/** A token Hasura accepts, from the active provider (for GraphQL). */
+export async function getHasuraToken(): Promise<string> {
+  return hasuraTokenFrom(await getActiveProvider());
 }
 
 /** Bearer access token from the active provider (for API calls). */

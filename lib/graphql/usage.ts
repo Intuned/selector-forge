@@ -1,5 +1,5 @@
 import { gql, type TypedDocumentNode } from "@apollo/client/core";
-import { getAccessToken } from "../auth";
+import { getHasuraToken } from "../auth";
 import { decodeJwt } from "../auth/jwt";
 import { createApolloClient } from "./client";
 
@@ -48,7 +48,7 @@ export interface SelectorCreationUsage {
  * well-scoped (per the CLI's GraphQL scoping rule).
  */
 export async function getSelectorCreationUsage(): Promise<SelectorCreationUsage> {
-  const token = await getAccessToken();
+  const token = await getHasuraToken();
   const workspaceId = decodeJwt(token)?.claims.workspaceId;
   if (!workspaceId) {
     throw new Error("Access token has no workspace id; cannot query usage.");

@@ -10,6 +10,7 @@ export {
   getAccessToken,
   getApiHeaders,
   getApiQueryParams,
+  getHasuraToken,
   initAuth,
   refreshAccessToken,
   signOut,
