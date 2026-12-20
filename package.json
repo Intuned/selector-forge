@@ -27,15 +27,15 @@
     "@playwright/test": "^1.49.0",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "@vitest/browser": "^3.2.0",
+    "@vitest/browser": "^3.2.7",
     "@webext-core/fake-browser": "^1.5.1",
     "@wxt-dev/module-react": "^1.2.2",
     "happy-dom": "^15.0.0",
     "playwright": "^1.49.0",
-    "sharp": "^0.35.1",
+    "sharp": "^0.35.5",
     "typescript": "^5.6.0",
     "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^4.1.0",
+    "vitest": "^4.1.12",
     "wxt": "^0.20.0"
   },
   "dependencies": {
@@ -47,5 +47,24 @@
     "react-dom": "^18.3.1",
     "rxjs": "^7.3.0",
     "zod": "^3.23.8"
+  },
+  "resolutions": {
+    "postcss": "8.5.23",
+    "source-map-js": "1.2.2",
+    "browserslist": "4.28.7",
+    "baseline-browser-mapping": "2.11.0",
+    "brace-expansion": "1.1.21",
+    "cross-spawn": "7.1.1",
+    "node-forge": "1.4.4",
+    "vitest/vite": "8.1.7",
+    "wxt/vite": "8.1.7",
+    "wxt/vite-node/vite": "8.1.7",
+    "wxt/publish-browser-extension/zod": "4.6.6",
+    "wxt/web-ext-run/fx-runner/shell-quote": "1.9.0",
+    "wxt/web-ext-run/tmp": "0.2.6",
+    "rollup": "4.62.0",
+    "caniuse-lite": "1.0.30001833",
+    "electron-to-chromium": "1.5.506",
+    "node-releases": "2.0.69"
   }
 }
