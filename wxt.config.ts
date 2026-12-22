@@ -24,14 +24,20 @@ export default defineConfig({
       // user gesture (so no activeTab grant), and the background must read tab
       // url/title to derive page context and match --tab URL filters. `activeTab`
       // stays for the popup gesture.
-      permissions: ["storage", "activeTab", "contextMenus", "tabs", "scripting"],
+      permissions: [
+        "storage",
+        "activeTab",
+        "contextMenus",
+        "tabs",
+        "scripting",
+      ],
       // Lets the background service worker call the API host cross-origin. Prod
       // (`app.intuned.io`) is the default base URL; `dev.intuned.io` is kept so a
       // `config.apiBase` override (see `lib/config.ts`) can target it without a
       // manifest change.
       host_permissions: [
         "https://app.intuned.io/*",
-        "https://metricsshop.hasura.app/v1/graphql",
+        "https://hasura.intuned.io/v1/graphql",
       ],
     };
 
