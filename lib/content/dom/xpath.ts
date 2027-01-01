@@ -16,8 +16,23 @@ class SelectorPart {
   }
 }
 
+const HTML_NAMESPACE = "http://www.w3.org/1999/xhtml";
+
+// XPath 1.0 strings have no escapes: pick a quote character the value does
+// not contain, or join the pieces with concat() when it has both.
+function xpathString(value: string): string {
+  if (!value.includes('"')) return `"${value}"`;
+  if (!value.includes("'")) return `'${value}'`;
+  const args: string[] = [];
+  value.split('"').forEach((piece, i) => {
+    if (i > 0) args.push(`'"'`);
+    if (piece) args.push(`"${piece}"`);
+  });
+  return `concat(${args.join(", ")})`;
+}
+
 function attributeSelector(name: string, value: string): string {
-  return `//*[@${name}=${JSON.stringify(value)}]`;
+  return `//*[@${name}=${xpathString(value)}]`;
 }
 
 function areNodesSimilar(left: Node, right: Node): boolean {
@@ -84,7 +99,13 @@ function getSelectorPart(
       if (node.id) {
         return new SelectorPart(attributeSelector("id", node.id), true);
       }
-      value = node.localName;
+      // A plain name only matches HTML elements in an HTML page, so SVG and
+      // MathML elements are matched by local name. The sibling index counts
+      // by local name too (areNodesSimilar), which is what local-name() does.
+      value =
+        node.namespaceURI && node.namespaceURI !== HTML_NAMESPACE
+          ? `*[local-name()=${xpathString(node.localName)}]`
+          : node.localName;
       break;
     }
     case Node.ATTRIBUTE_NODE:
